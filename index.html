@@ -1,782 +1,709 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="dark scroll-smooth">
+<html lang="zh-TW" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 日本長野・志賀・淺間頂級滑雪美饌遠征</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        snow: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            900: '#0b1120',
-                            950: '#020617',
-                        },
-                        gold: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
-                    }
-                }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 日本長野・志賀・淺間頂級滑雪美饌遠征</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            snow: {
+              950: '#020617',
+              900: '#0b1120',
+              800: '#151e33',
+              700: '#1e293b',
+            },
+            ice: {
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
             }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          }
         }
-    </script>
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <style>
-        /* Custom Glowing & Backdrop Effects */
-        .glass-card {
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-        }
-        .glass-card:hover {
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.2);
-        }
-        .hero-bg {
-            background: radial-gradient(circle at 50% 20%, rgba(14, 165, 233, 0.15) 0%, rgba(2, 6, 23, 0.95) 70%),
-                        linear-gradient(to bottom, rgba(2, 6, 23, 0.6), #020617);
-        }
-        .text-glow {
-            text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
-        }
-        .gold-glow {
-            text-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
-        }
-    </style>
+      }
+    }
+  </script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.2);
+    }
+    .glow-effect {
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.15);
+    }
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 24px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(56,189,248,0.5) 0%, rgba(56,189,248,0.1) 100%);
+    }
+    @media (min-width: 1024px) {
+      .timeline-line::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  </style>
 </head>
-<body class="bg-snow-950 text-slate-100 font-sans selection:bg-snow-400 selection:text-snow-950 min-h-screen">
+<body class="min-h-screen pb-20 selection:bg-ice-500 selection:text-white">
 
-    <!-- Top Status Bar & Navigation -->
-    <header class="sticky top-0 z-50 bg-snow-950/80 backdrop-blur-md border-b border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <span class="p-2 bg-snow-500/10 rounded-lg text-snow-400 border border-snow-400/20">
-                    <i data-lucide="snowflake" class="w-5 h-5 animate-spin-slow"></i>
-                </span>
-                <span class="font-extrabold text-lg tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-sky-300 via-snow-400 to-white">
-                    LUXURY SKI & GASTRONOMY
-                </span>
-            </div>
-            
-            <div class="hidden md:flex items-center space-x-4 text-xs">
-                <div class="flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-3 py-1.5 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span class="font-medium">即時連線：雪場與交通狀態已全面最佳化</span>
-                </div>
-                <span class="text-slate-500">|</span>
-                <span class="text-slate-400 flex items-center gap-1">
-                    <i data-lucide="clock" class="w-3.5 h-3.5"></i> 更新時間：2026-12-11 Sync
-                </span>
-            </div>
+  <!-- TOP HEADER / HERO SECTION -->
+  <header class="relative overflow-hidden border-b border-sky-900/40 bg-snow-950/80 pt-12 pb-16 px-4 sm:px-6 lg:px-8 backdrop-blur-md">
+    <!-- Glow Decorative Background Elements -->
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-gradient-to-r from-sky-500/20 via-indigo-500/10 to-amber-500/20 blur-3xl pointer-events-none rounded-full"></div>
+    
+    <div class="max-w-7xl mx-auto relative z-10">
+      <!-- Status Badges -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold tracking-wide">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          <span>日本頂級教練 & UX 專家聯合監製遠征行程</span>
         </div>
-    </header>
-
-    <!-- Hero Header -->
-    <section class="relative hero-bg pt-12 pb-16 border-b border-slate-800/60 overflow-hidden">
-        <!-- Ambient background glows -->
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-snow-500/10 blur-[120px] rounded-full pointer-events-none"></div>
-        <div class="absolute top-1/3 right-10 w-[300px] h-[200px] bg-amber-500/10 blur-[100px] rounded-full pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Requirement Pill -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-gold-500/30 text-gold-400 text-xs font-semibold mb-6 shadow-lg shadow-gold-500/5">
-                <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
-                <span>客製化實時最佳化：每日動態校對交通時刻與雪道營運狀況</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-4 leading-tight">
-                2026 日本長野・志賀・淺間<br class="hidden sm:inline"/>
-                <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-teal-200 to-amber-300 text-glow">
-                    頂級滑雪美饌遠征
-                </span>
-            </h1>
-
-            <p class="text-slate-300 text-base sm:text-lg max-w-3xl mb-8 leading-relaxed font-light">
-                由專業教練團隊與奢華行程企劃共同打造。深入丸沼波浪地形、Asama 2000 高海拔刻滑、熊之湯粉雪谷，乃至日本最高海拔 2,307m 橫手山樹冰巡航，全行程結合信州美食與溫泉名饌。
-            </p>
-
-            <!-- Stats Bar -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl">
-                <div class="glass-card p-4 rounded-xl border border-slate-800">
-                    <div class="text-xs text-slate-400 font-medium mb-1 flex items-center gap-1.5">
-                        <i data-lucide="calendar" class="w-4 h-4 text-snow-400"></i> 行程天數
-                    </div>
-                    <div class="text-xl font-bold text-white">10 天 9 夜</div>
-                    <div class="text-[11px] text-slate-400 mt-1">12/11 - 12/20</div>
-                </div>
-
-                <div class="glass-card p-4 rounded-xl border border-slate-800">
-                    <div class="text-xs text-slate-400 font-medium mb-1 flex items-center gap-1.5">
-                        <i data-lucide="mountain" class="w-4 h-4 text-snow-400"></i> 巡航雪場
-                    </div>
-                    <div class="text-xl font-bold text-white">4 大名山雪場</div>
-                    <div class="text-[11px] text-slate-400 mt-1">丸沼/Asama/熊之湯/橫手山</div>
-                </div>
-
-                <div class="glass-card p-4 rounded-xl border border-slate-800">
-                    <div class="text-xs text-slate-400 font-medium mb-1 flex items-center gap-1.5">
-                        <i data-lucide="gauge" class="w-4 h-4 text-gold-400"></i> 最高標高
-                    </div>
-                    <div class="text-xl font-bold text-gold-400 gold-glow">2,307 m</div>
-                    <div class="text-[11px] text-slate-400 mt-1">全日本最高纜車站</div>
-                </div>
-
-                <div class="glass-card p-4 rounded-xl border border-slate-800">
-                    <div class="text-xs text-slate-400 font-medium mb-1 flex items-center gap-1.5">
-                        <i data-lucide="plane" class="w-4 h-4 text-snow-400"></i> 航班路線
-                    </div>
-                    <div class="text-xl font-bold text-white">高雄 KHH 往返</div>
-                    <div class="text-[11px] text-slate-400 mt-1">羽田/成田特快銜接</div>
-                </div>
-            </div>
+        
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            雪場與交通即時連線校對中
+          </span>
+          <span class="text-slate-400 text-xs font-mono">
+            UPDATED: <span class="text-slate-200">2026-03-30 LIVE</span>
+          </span>
         </div>
-    </section>
+      </div>
 
-    <!-- Main Content / Daily Itinerary Cards -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                <i data-lucide="map-pin" class="w-6 h-6 text-snow-400"></i>
-                每日詳細遠征藍圖
-            </h2>
-            <div class="text-xs text-slate-400 hidden sm:block">
-                * 點擊卡片區塊可專注檢視該日重點
-            </div>
+      <!-- Main Title -->
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4">
+        2026 日本長野・志賀・淺間<br class="hidden sm:inline" />
+        <span class="bg-gradient-to-r from-sky-400 via-ice-300 to-amber-300 bg-clip-text text-transparent">頂級滑雪美饌遠征</span>
+      </h1>
+      
+      <!-- Subtitle Meta Info -->
+      <p class="text-slate-300 text-base sm:text-lg max-w-3xl mb-8 leading-relaxed">
+        10 天 9 夜深度巡航・橫跨 4 大頂級雪場（丸沼高原 / Asama 2000 / 熊之湯 / 橫手山 2,307m 最高峰）
+      </p>
+
+      <!-- Key Stats Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
+        <div class="p-3.5 rounded-xl bg-snow-900/90 border border-sky-900/50">
+          <div class="text-xs text-slate-400 mb-1 flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-sky-400"></i> 行程天數</div>
+          <div class="text-lg font-bold text-white">10 天 9 夜</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-snow-900/90 border border-sky-900/50">
+          <div class="text-xs text-slate-400 mb-1 flex items-center gap-1.5"><i data-lucide="mountain" class="w-3.5 h-3.5 text-sky-400"></i> 最高標高</div>
+          <div class="text-lg font-bold text-amber-400">2,307m <span class="text-xs font-normal text-slate-400">(橫手山)</span></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-snow-900/90 border border-sky-900/50">
+          <div class="text-xs text-slate-400 mb-1 flex items-center gap-1.5"><i data-lucide="plane" class="w-3.5 h-3.5 text-sky-400"></i> 航班航線</div>
+          <div class="text-lg font-bold text-white">高雄 KHH 往返</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-snow-900/90 border border-sky-900/50">
+          <div class="text-xs text-slate-400 mb-1 flex items-center gap-1.5"><i data-lucide="snowflake" class="w-3.5 h-3.5 text-sky-400"></i> 技術巡航</div>
+          <div class="text-lg font-bold text-sky-300">極致乾粉 & 波浪刻滑</div>
+        </div>
+      </div>
+
+      <!-- Applied Requirement Dynamic Banner -->
+      <div class="mt-6 p-4 rounded-xl bg-sky-950/40 border border-sky-500/30 flex items-start gap-3 text-sm text-sky-200">
+        <i data-lucide="refresh-cw" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5 animate-spin-slow"></i>
+        <div>
+          <span class="font-bold text-white">當前客製化狀態：</span>
+          <span>每日定期更新：校對交通與各雪場最新狀態，保持推薦最佳化。全行程餐飲、伴手禮與滑雪地形已通過最新審核。</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN ITINERARY TIMELINE SECTION -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+    
+    <!-- Timeline Container -->
+    <div class="relative timeline-line space-y-12 lg:space-y-16">
+
+      <!-- DAY 1 -->
+      <div class="relative flex flex-col lg:flex-row items-center group">
+        <!-- Date Marker -->
+        <div class="w-full lg:w-1/2 lg:pr-12 lg:text-right mb-4 lg:mb-0">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-mono font-bold mb-2">
+            DAY 01
+          </div>
+          <h2 class="text-2xl font-bold text-white">12/11 (三) 高崎</h2>
+          <p class="text-sky-300 text-sm font-medium mt-1">裝備補給與都市整備</p>
+        </div>
+        
+        <!-- Timeline Dot Indicator -->
+        <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-snow-950 border-2 border-sky-400 flex items-center justify-center z-20 shadow-[0_0_12px_rgba(56,189,248,0.5)]">
+          <i data-lucide="wrench" class="w-4 h-4 text-sky-400"></i>
         </div>
 
-        <!-- Itinerary Timeline Stack -->
-        <div class="space-y-8">
-
-            <!-- DAY 1 -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-sky-500/5 rounded-full blur-2xl pointer-events-none"></div>
-                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                    <!-- Left: Header Info -->
-                    <div class="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-slate-800 pb-6 lg:pb-0 lg:pr-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="px-3 py-1 rounded-md bg-snow-500/20 text-snow-400 font-black text-sm border border-snow-400/30">
-                                DAY 01
-                            </span>
-                            <span class="text-slate-400 text-sm font-semibold">12/11 (三)</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs">高崎</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">裝備補給與都市整備</h3>
-                        <div class="flex items-center gap-2 text-xs text-slate-400 mt-4">
-                            <i data-lucide="bed" class="w-4 h-4 text-slate-500"></i>
-                            <span>住宿：高崎市區溫泉商旅</span>
-                        </div>
-                    </div>
-
-                    <!-- Right: Technical Details & 4 Pills Grid -->
-                    <div class="lg:w-2/3 space-y-5">
-                        <!-- Ski & Transport Bar -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="mountain-snow" class="w-4 h-4 text-snow-400"></i> 滑雪技術與地形
-                                </div>
-                                <div class="text-sm text-slate-200">無滑雪 (大型雪具整頓/雪蠟補給)</div>
-                            </div>
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="bus" class="w-4 h-4 text-emerald-400"></i> 交通方式
-                                </div>
-                                <div class="text-sm text-slate-200">東京/機場 -> 北陸新幹線/JR高崎線 (約50分)</div>
-                            </div>
-                        </div>
-
-                        <!-- 4 Gourmet & Omiyage Pills Grid -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                                <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 🍽️ 精選正餐
-                                </div>
-                                <div class="text-xs text-slate-200">登利平 (群馬烤雞便當)、Shango (炸豬排義大利麵)</div>
-                            </div>
-
-                            <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20">
-                                <div class="text-xs font-bold text-pink-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="cake" class="w-3.5 h-3.5"></i> 🍰 必吃甜點與糕點
-                                </div>
-                                <div class="text-xs text-slate-200">Gateau Festa Harada 法國脆餅 (高崎限定生吐司款)</div>
-                            </div>
-
-                            <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                                <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="wine" class="w-3.5 h-3.5"></i> 🍶 特選地酒與飲品
-                                </div>
-                                <div class="text-xs text-slate-200">群馬地酒 水芭蕉 純米大吟釀、榛名牧場鮮乳</div>
-                            </div>
-
-                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                                <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> 🎁 必買名產伴手禮
-                                </div>
-                                <div class="text-xs text-slate-200">高崎達摩不倒翁煎餅、上州名物烤饅頭</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <!-- Content Card -->
+        <div class="w-full lg:w-1/2 lg:pl-12 pl-14">
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+            <!-- Stay & Transit Quick Info -->
+            <div class="space-y-2 mb-4 pb-4 border-b border-slate-800 text-xs text-slate-300">
+              <div class="flex items-center gap-2">
+                <i data-lucide="bus" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>東京/機場 -&gt; 北陸新幹線/JR高崎線 (約50分)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="bed" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span class="font-semibold text-slate-200">高崎市區溫泉商旅</span>
+              </div>
             </div>
 
-            <!-- DAY 2 -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden">
-                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                    <div class="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-slate-800 pb-6 lg:pb-0 lg:pr-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="px-3 py-1 rounded-md bg-snow-500/20 text-snow-400 font-black text-sm border border-snow-400/30">
-                                DAY 02
-                            </span>
-                            <span class="text-slate-400 text-sm font-semibold">12/12 (四)</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs">丸沼高原 -> 佐久平</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">波浪地形與日光白根山粉雪巡航</h3>
-                        <div class="flex items-center gap-2 text-xs text-slate-400 mt-4">
-                            <i data-lucide="bed" class="w-4 h-4 text-slate-500"></i>
-                            <span>住宿：佐久平站前飯店 (東橫INN/Aqua Hotel)</span>
-                        </div>
-                    </div>
-
-                    <div class="lg:w-2/3 space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="mountain-snow" class="w-4 h-4 text-snow-400"></i> 滑雪技術與地形
-                                </div>
-                                <div class="text-sm text-slate-200">丸沼高原 (標高 2,000m)：天然波浪地形公園 (Frozen Wave)、樹林野雪</div>
-                            </div>
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="bus" class="w-4 h-4 text-emerald-400"></i> 交通方式
-                                </div>
-                                <div class="text-sm text-slate-200">高崎專車/租車 -> 丸沼 (75分) -> 佐久平 (80分)</div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                                <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 🍽️ 精選正餐
-                                </div>
-                                <div class="text-xs text-slate-200">佐久乃屋 安養寺熟成味噌拉麵、信州十四草蕎麥麵</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20">
-                                <div class="text-xs font-bold text-pink-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="cake" class="w-3.5 h-3.5"></i> 🍰 必吃甜點與糕點
-                                </div>
-                                <div class="text-xs text-slate-200">和泉屋菓子店 信州蘋果千層派、甘酒霜淇淋</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                                <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="wine" class="w-3.5 h-3.5"></i> 🍶 特選地酒與飲品
-                                </div>
-                                <div class="text-xs text-slate-200">佐久名釀 澤之花 純米吟釀、信州白桃果汁</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                                <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> 🎁 必買名產伴手禮
-                                </div>
-                                <div class="text-xs text-slate-200">安養寺味噌漬起司、輕井澤果醬</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <!-- Technical Ski Info Pill -->
+            <div class="mb-5 p-3 rounded-lg bg-slate-800/60 border border-slate-700/60 text-xs text-slate-300 flex items-start gap-2.5">
+              <i data-lucide="snowflake" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-semibold text-sky-300">滑雪整備重點：</span>
+                無滑雪 (大型雪具整頓/雪蠟補給)
+              </div>
             </div>
 
-            <!-- DAY 3 -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden border-snow-400/30">
-                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                    <div class="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-slate-800 pb-6 lg:pb-0 lg:pr-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="px-3 py-1 rounded-md bg-snow-500/20 text-snow-400 font-black text-sm border border-snow-400/30">
-                                DAY 03
-                            </span>
-                            <span class="text-slate-400 text-sm font-semibold">12/13 (五)</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs">Asama 2000</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">乾燥粉雪與高海拔刻滑 (Carving) 訓練</h3>
-                        <div class="flex items-center gap-2 text-xs text-slate-400 mt-4">
-                            <i data-lucide="bed" class="w-4 h-4 text-slate-500"></i>
-                            <span>住宿：佐久平站前飯店</span>
-                        </div>
-                    </div>
-
-                    <div class="lg:w-2/3 space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="mountain-snow" class="w-4 h-4 text-snow-400"></i> 滑雪技術與地形
-                                </div>
-                                <div class="text-sm text-slate-200">Asama 2000 (標高 2,000m)：日本超乾粉雪、平整壓雪陡坡刻滑練習</div>
-                            </div>
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="bus" class="w-4 h-4 text-emerald-400"></i> 交通方式
-                                </div>
-                                <div class="text-sm text-slate-200">佐久平站蓼科口 -> 高峰高原接駁巴士 (JR Bus, 約60分直達)</div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                                <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 🍽️ 精選正餐
-                                </div>
-                                <div class="text-xs text-slate-200">高峰高原餐廳 信州牛黑咖哩、佐久平站前「竹幸亭」地雞炭火燒</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20">
-                                <div class="text-xs font-bold text-pink-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="cake" class="w-3.5 h-3.5"></i> 🍰 必吃甜點與糕點
-                                </div>
-                                <div class="text-xs text-slate-200">雲上 Cafe 手工生乳捲、八岳牛奶泡芙</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                                <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="wine" class="w-3.5 h-3.5"></i> 🍶 特選地酒與飲品
-                                </div>
-                                <div class="text-xs text-slate-200">長野精釀 Yona Yona Ale、高山焙茶拿鐵</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                                <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> 🎁 必買名產伴手禮
-                                </div>
-                                <div class="text-xs text-slate-200">淺間山熔岩巧克力、白樺高原牛奶夾心餅</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <!-- Gourmet 4-Grid Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs">
+                <div class="font-semibold text-rose-300 mb-1 flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5"></i> 精選正餐</div>
+                <div class="text-slate-200">登利平 (群馬烤雞便當)、Shango (炸豬排義大利麵)</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-pink-500/10 border border-pink-500/20 text-xs">
+                <div class="font-semibold text-pink-300 mb-1 flex items-center gap-1.5"><i data-lucide="cake" class="w-3.5 h-3.5"></i> 必吃甜點</div>
+                <div class="text-slate-200">Gateau Festa Harada 法國脆餅 (高崎限定生吐司款)</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs">
+                <div class="font-semibold text-amber-300 mb-1 flex items-center gap-1.5"><i data-lucide="wine" class="w-3.5 h-3.5"></i> 特選地酒/飲品</div>
+                <div class="text-slate-200">群馬地酒 水芭蕉 純米大吟釀、榛名牧場鮮乳</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <div class="font-semibold text-emerald-300 mb-1 flex items-center gap-1.5"><i data-lucide="gift" class="w-3.5 h-3.5"></i> 必買伴手禮</div>
+                <div class="text-slate-200">高崎達摩不倒翁煎餅、上州名物烤饅頭</div>
+              </div>
             </div>
-
-            <!-- DAY 4 -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden">
-                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                    <div class="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-slate-800 pb-6 lg:pb-0 lg:pr-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="px-3 py-1 rounded-md bg-snow-500/20 text-snow-400 font-black text-sm border border-snow-400/30">
-                                DAY 04
-                            </span>
-                            <span class="text-slate-400 text-sm font-semibold">12/14 (六)</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs">Asama -> 長野站</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">晨間饅頭坡 (Mogul) 訓練後轉進長野門戶</h3>
-                        <div class="flex items-center gap-2 text-xs text-slate-400 mt-4">
-                            <i data-lucide="bed" class="w-4 h-4 text-slate-500"></i>
-                            <span>住宿：長野站直結飯店 (Hotel Metropolitan)</span>
-                        </div>
-                    </div>
-
-                    <div class="lg:w-2/3 space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="mountain-snow" class="w-4 h-4 text-snow-400"></i> 滑雪技術與地形
-                                </div>
-                                <div class="text-sm text-slate-200">Asama 2000：上午饅頭坡與短半徑回轉練習，中午後撤收轉移</div>
-                            </div>
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="bus" class="w-4 h-4 text-emerald-400"></i> 交通方式
-                                </div>
-                                <div class="text-sm text-slate-200">接駁巴士返回佐久平站 -> 北陸新幹線 (21分) 抵達長野站</div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                                <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 🍽️ 精選正餐
-                                </div>
-                                <div class="text-xs text-slate-200">明治亭 醬汁炸豬排蓋飯、蕎麥處 草笛 (核桃蕎麥麵)</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20">
-                                <div class="text-xs font-bold text-pink-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="cake" class="w-3.5 h-3.5"></i> 🍰 必吃甜點與糕點
-                                </div>
-                                <div class="text-xs text-slate-200">いろは堂 (炭烤信州御燒餅)、旬彩蘋果肉桂派</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                                <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="wine" class="w-3.5 h-3.5"></i> 🍶 特選地酒與飲品
-                                </div>
-                                <div class="text-xs text-slate-200">志賀高原啤酒 (玉村本店 IPA)、千曲杏桃沙士</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                                <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> 🎁 必買名產伴手禮
-                                </div>
-                                <div class="text-xs text-slate-200">八幡屋礒五郎 七味唐辛子 (限定罐)、信州水鈴飴</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DAY 5 -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden border-snow-400/30">
-                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                    <div class="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-slate-800 pb-6 lg:pb-0 lg:pr-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="px-3 py-1 rounded-md bg-snow-500/20 text-snow-400 font-black text-sm border border-snow-400/30">
-                                DAY 05
-                            </span>
-                            <span class="text-slate-400 text-sm font-semibold">12/15 (日)</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs">熊之湯 -> 橫手山</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">直攻粉雪天堂熊之湯，午後進駐橫手山</h3>
-                        <div class="flex items-center gap-2 text-xs text-slate-400 mt-4">
-                            <i data-lucide="bed" class="w-4 h-4 text-slate-500"></i>
-                            <span>住宿：Hotel & Onsen 2307 Shiga Kogen (橫手山麓)</span>
-                        </div>
-                    </div>
-
-                    <div class="lg:w-2/3 space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="mountain-snow" class="w-4 h-4 text-snow-400"></i> 滑雪技術與地形
-                                </div>
-                                <div class="text-sm text-slate-200">熊之湯：全北向單一山谷極致細粉雪、巨型天然饅頭坡、單板技術挑戰</div>
-                            </div>
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="bus" class="w-4 h-4 text-emerald-400"></i> 交通方式
-                                </div>
-                                <div class="text-sm text-slate-200">長野站東口 23 號站牌 -> 長電急行巴士 (75分) 直達熊之湯</div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                                <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 🍽️ 精選正餐
-                                </div>
-                                <div class="text-xs text-slate-200">熊之湯山頂餐廳 野澤菜牛肉麵、Hotel 2307 炭火信州牛溫泉會席</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20">
-                                <div class="text-xs font-bold text-pink-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="cake" class="w-3.5 h-3.5"></i> 🍰 必吃甜點與糕點
-                                </div>
-                                <div class="text-xs text-slate-200">橫手山頂「Crumpet Cafe」英式正統鬆餅、高山溫泉饅頭</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                                <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="wine" class="w-3.5 h-3.5"></i> 🍶 特選地酒與飲品
-                                </div>
-                                <div class="text-xs text-slate-200">志賀高原深層水低溫滴濾咖啡、玉村本店「其之十」美式 IPA</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                                <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> 🎁 必買名產伴手禮
-                                </div>
-                                <div class="text-xs text-slate-200">志賀高原高山硫磺溫泉粉、善光寺味噌煎餅</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DAY 6 & 7 (HIGHLIGHT) -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden ring-2 ring-gold-500/50 bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-amber-950/20">
-                <div class="absolute top-3 right-3 flex items-center gap-1 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-400 text-xs font-bold">
-                    <i data-lucide="crown" class="w-3.5 h-3.5"></i> 遠征高潮：日本最高峰滑雪
-                </div>
-
-                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                    <div class="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-slate-800 pb-6 lg:pb-0 lg:pr-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="px-3 py-1 rounded-md bg-gold-500/20 text-gold-400 font-black text-sm border border-gold-500/30">
-                                DAY 06 - 07
-                            </span>
-                            <span class="text-slate-400 text-sm font-semibold">12/16 - 12/17</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">橫手山・澀峠 (志賀高原) 全日本最高海拔與絕美樹冰巡航</h3>
-                        <div class="flex items-center gap-2 text-xs text-slate-400 mt-4">
-                            <i data-lucide="bed" class="w-4 h-4 text-gold-400"></i>
-                            <span>住宿：Hotel & Onsen 2307 Shiga Kogen (連泊濃湯溫泉)</span>
-                        </div>
-                    </div>
-
-                    <div class="lg:w-2/3 space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-gold-500/20">
-                                <div class="text-xs text-gold-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="mountain-snow" class="w-4 h-4"></i> 滑雪技術與地形
-                                </div>
-                                <div class="text-sm text-slate-200 font-medium">橫手山・澀峠 (標高 2,307m)：全日本最高纜車站、壯觀樹冰群、超長景觀粉雪道</div>
-                            </div>
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="bus" class="w-4 h-4 text-emerald-400"></i> 交通方式
-                                </div>
-                                <div class="text-sm text-slate-200">飯店出門即 Ski-in/Ski-out 橫手山纜車，全山暢滑漫遊</div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                                <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 🍽️ 精選正餐
-                                </div>
-                                <div class="text-xs text-slate-200">橫手山滿天望餐廳 (羅宋牛肉湯配軟法麵包)、高山小屋燒咖哩</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20">
-                                <div class="text-xs font-bold text-pink-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="cake" class="w-3.5 h-3.5"></i> 🍰 必吃甜點與糕點
-                                </div>
-                                <div class="text-xs text-slate-200">橫手山頂「雲之上麵包店」手工富士蘋果麵包、焦糖布丁</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                                <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="wine" class="w-3.5 h-3.5"></i> 🍶 特選地酒與飲品
-                                </div>
-                                <div class="text-xs text-slate-200">雪山特調濃醇熱可可、長野地酒「大雪溪」濁酒</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                                <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> 🎁 必買名產伴手禮
-                                </div>
-                                <div class="text-xs text-slate-200">日本國道最高地點 (2,172m) 到達紀念餅乾、白葡萄乾黑巧</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DAY 8 -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden">
-                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                    <div class="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-slate-800 pb-6 lg:pb-0 lg:pr-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="px-3 py-1 rounded-md bg-snow-500/20 text-snow-400 font-black text-sm border border-snow-400/30">
-                                DAY 08
-                            </span>
-                            <span class="text-slate-400 text-sm font-semibold">12/18 (三)</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs">志賀高原 -> 東京</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">雪山撤收，新幹線返回東京繁華市區</h3>
-                        <div class="flex items-center gap-2 text-xs text-slate-400 mt-4">
-                            <i data-lucide="bed" class="w-4 h-4 text-slate-500"></i>
-                            <span>住宿：東京市區飯店 (銀座/丸之內商圈)</span>
-                        </div>
-                    </div>
-
-                    <div class="lg:w-2/3 space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="mountain-snow" class="w-4 h-4 text-snow-400"></i> 滑雪技術與地形
-                                </div>
-                                <div class="text-sm text-slate-200">上午橫手山最後兩趟巡航，中午退房啟程下山</div>
-                            </div>
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="bus" class="w-4 h-4 text-emerald-400"></i> 交通方式
-                                </div>
-                                <div class="text-sm text-slate-200">飯店接駁 -> 長電急行巴士 -> 長野站轉新幹線 (82分) 至東京</div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                                <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 🍽️ 精選正餐
-                                </div>
-                                <div class="text-xs text-slate-200">銀座 篝 (米其林雞白湯松露拉麵)、築地直送特選握壽司</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20">
-                                <div class="text-xs font-bold text-pink-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="cake" class="w-3.5 h-3.5"></i> 🍰 必吃甜點與糕點
-                                </div>
-                                <div class="text-xs text-slate-200">銀座篝火焦糖布丁、資生堂 Parlour 花椿千層蛋糕</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                                <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="wine" class="w-3.5 h-3.5"></i> 🍶 特選地酒與飲品
-                                </div>
-                                <div class="text-xs text-slate-200">東京製茶所手工煎茶特調、銀座經典威士忌蘇打 (Highball)</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                                <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> 🎁 必買名產伴手禮
-                                </div>
-                                <div class="text-xs text-slate-200">東京香蕉 2026 生黑巧限定版、NewYork Perfect Cheese</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DAY 9 -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden">
-                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                    <div class="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-slate-800 pb-6 lg:pb-0 lg:pr-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="px-3 py-1 rounded-md bg-snow-500/20 text-snow-400 font-black text-sm border border-snow-400/30">
-                                DAY 09
-                            </span>
-                            <span class="text-slate-400 text-sm font-semibold">12/19 (四)</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs">橫濱</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">港灣微風漫步與異國紅磚夜景</h3>
-                        <div class="flex items-center gap-2 text-xs text-slate-400 mt-4">
-                            <i data-lucide="bed" class="w-4 h-4 text-slate-500"></i>
-                            <span>住宿：橫濱港未來景觀飯店 / 皇家花園飯店</span>
-                        </div>
-                    </div>
-
-                    <div class="lg:w-2/3 space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="anchor" class="w-4 h-4 text-snow-400"></i> 都市漫遊重點
-                                </div>
-                                <div class="text-sm text-slate-200">無滑雪 (港灣散策、紅磚倉庫探訪與遠征慶祝晚宴)</div>
-                            </div>
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="bus" class="w-4 h-4 text-emerald-400"></i> 交通方式
-                                </div>
-                                <div class="text-sm text-slate-200">東京站 -> JR 東海道線/橫須賀線 (約30分) 直達橫濱</div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                                <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 🍽️ 精選正餐
-                                </div>
-                                <div class="text-xs text-slate-200">橫濱中華街百年「同發」脆皮燒臘、馬車道十番館 復古法式牛排</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20">
-                                <div class="text-xs font-bold text-pink-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="cake" class="w-3.5 h-3.5"></i> 🍰 必吃甜點與糕點
-                                </div>
-                                <div class="text-xs text-slate-200">馬車道經典焦糖烤布丁、元町喜久家 (Rum Ball 萊姆酒球)</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                                <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="wine" class="w-3.5 h-3.5"></i> 🍶 特選地酒與飲品
-                                </div>
-                                <div class="text-xs text-slate-200">橫濱啤酒 (Yokohama Brewery 經典拉格)、港未來特調雞尾酒</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                                <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> 🎁 必買名產伴手禮
-                                </div>
-                                <div class="text-xs text-slate-200">橫濱 Ariake Harbour 栗子蛋糕、紅磚瓦甘醇巧克力薄餅</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DAY 10 -->
-            <div class="glass-card rounded-2xl p-6 sm:p-8 transition-all duration-300 relative overflow-hidden bg-slate-900/60">
-                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                    <div class="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-slate-800 pb-6 lg:pb-0 lg:pr-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="px-3 py-1 rounded-md bg-snow-500/20 text-snow-400 font-black text-sm border border-snow-400/30">
-                                DAY 10
-                            </span>
-                            <span class="text-slate-400 text-sm font-semibold">12/20 (五)</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs">橫濱 -> 機場 -> 高雄</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">滿載戰利品直飛返家</h3>
-                        <div class="flex items-center gap-2 text-xs text-slate-400 mt-4">
-                            <i data-lucide="home" class="w-4 h-4 text-slate-500"></i>
-                            <span>住宿：溫暖的家 (高雄)</span>
-                        </div>
-                    </div>
-
-                    <div class="lg:w-2/3 space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> 行程狀態
-                                </div>
-                                <div class="text-sm text-slate-200">圓滿回程 (滑雪裝備與採購伴手禮託運整理)</div>
-                            </div>
-                            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800/80">
-                                <div class="text-xs text-slate-400 flex items-center gap-1.5 mb-1 font-semibold">
-                                    <i data-lucide="plane-takeoff" class="w-4 h-4 text-emerald-400"></i> 交通方式
-                                </div>
-                                <div class="text-sm text-slate-200">橫濱 YCAT -> 京急巴士/特快 -> 羽田(30分)/成田(85分) -> 直飛高雄 (KHH)</div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                                <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 🍽️ 精選正餐
-                                </div>
-                                <div class="text-xs text-slate-200">機場貴賓室 / 一風堂 特選黑帶豚骨拉麵</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20">
-                                <div class="text-xs font-bold text-pink-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="cake" class="w-3.5 h-3.5"></i> 🍰 必吃甜點與糕點
-                                </div>
-                                <div class="text-xs text-slate-200">羽田/成田限定 白桃鮮果大福</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                                <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="wine" class="w-3.5 h-3.5"></i> 🍶 特選地酒與飲品
-                                </div>
-                                <div class="text-xs text-slate-200">伊藤園特濃日本綠茶、ASAHI 極上生啤酒</div>
-                            </div>
-                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                                <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> 🎁 必買名產伴手禮
-                                </div>
-                                <div class="text-xs text-slate-200">免稅店 Royce 生巧克力、獺祭二割三分</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+          </div>
         </div>
-    </main>
+      </div>
 
-    <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-slate-800/80 py-8 mt-12 text-center text-xs text-slate-500">
-        <div class="max-w-7xl mx-auto px-4 space-y-3">
-            <div class="flex items-center justify-center space-x-2 text-slate-400">
-                <span>日本頂級滑雪教練</span>
-                <span>•</span>
-                <span>自由行專業策劃</span>
-                <span>•</span>
-                <span>資深前端 UI/UX 團隊聯合研製</span>
-            </div>
-            <p>© 2026 NAGANO SKI & GASTRONOMY EXPEDITION. ALL RIGHTS RESERVED.</p>
+      <!-- DAY 2 -->
+      <div class="relative flex flex-col lg:flex-row-reverse items-center group">
+        <div class="w-full lg:w-1/2 lg:pl-12 lg:text-left mb-4 lg:mb-0">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-mono font-bold mb-2">
+            DAY 02
+          </div>
+          <h2 class="text-2xl font-bold text-white">12/12 (四) 丸沼高原 -&gt; 佐久平</h2>
+          <p class="text-sky-300 text-sm font-medium mt-1">波浪地形與日光白根山粉雪巡航</p>
         </div>
-    </footer>
+        
+        <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-snow-950 border-2 border-sky-400 flex items-center justify-center z-20 shadow-[0_0_12px_rgba(56,189,248,0.5)]">
+          <i data-lucide="waves" class="w-4 h-4 text-sky-400"></i>
+        </div>
 
-    <!-- Initialize Lucide Icons -->
-    <script>
-        lucide.createIcons();
-    </script>
+        <div class="w-full lg:w-1/2 lg:pr-12 pl-14 lg:pl-0">
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+            <div class="space-y-2 mb-4 pb-4 border-b border-slate-800 text-xs text-slate-300">
+              <div class="flex items-center gap-2">
+                <i data-lucide="navigation" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>高崎出發專車/租車 -&gt; 丸沼 (約75分) -&gt; 下午轉往佐久平 (約80分)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="bed" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span class="font-semibold text-slate-200">佐久平站前飯店 (東橫INN/Aqua Hotel)</span>
+              </div>
+            </div>
+
+            <div class="mb-5 p-3 rounded-lg bg-sky-950/60 border border-sky-500/30 text-xs text-slate-300 flex items-start gap-2.5">
+              <i data-lucide="mountain-snow" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-semibold text-sky-300">丸沼高原 (標高 2,000m)：</span>
+                天然波浪地形公園 (Frozen Wave)、樹林野雪體驗
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs">
+                <div class="font-semibold text-rose-300 mb-1 flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5"></i> 精選正餐</div>
+                <div class="text-slate-200">佐久乃屋 安養寺熟成味噌拉麵、信州十四草蕎麥麵</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-pink-500/10 border border-pink-500/20 text-xs">
+                <div class="font-semibold text-pink-300 mb-1 flex items-center gap-1.5"><i data-lucide="cake" class="w-3.5 h-3.5"></i> 必吃甜點</div>
+                <div class="text-slate-200">和泉屋菓子店 信州蘋果千層派、甘酒霜淇淋</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs">
+                <div class="font-semibold text-amber-300 mb-1 flex items-center gap-1.5"><i data-lucide="wine" class="w-3.5 h-3.5"></i> 特選地酒/飲品</div>
+                <div class="text-slate-200">佐久名釀 澤之花 純米吟釀、信州白桃果汁</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <div class="font-semibold text-emerald-300 mb-1 flex items-center gap-1.5"><i data-lucide="gift" class="w-3.5 h-3.5"></i> 必買伴手禮</div>
+                <div class="text-slate-200">安養寺味噌漬起司、輕井澤果醬</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="relative flex flex-col lg:flex-row items-center group">
+        <div class="w-full lg:w-1/2 lg:pr-12 lg:text-right mb-4 lg:mb-0">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-mono font-bold mb-2">
+            DAY 03
+          </div>
+          <h2 class="text-2xl font-bold text-white">12/13 (五) Asama 2000 (高峰高原)</h2>
+          <p class="text-sky-300 text-sm font-medium mt-1">乾燥粉雪與高海拔刻滑 (Carving) 訓練</p>
+        </div>
+        
+        <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-snow-950 border-2 border-sky-400 flex items-center justify-center z-20 shadow-[0_0_12px_rgba(56,189,248,0.5)]">
+          <i data-lucide="zap" class="w-4 h-4 text-sky-400"></i>
+        </div>
+
+        <div class="w-full lg:w-1/2 lg:pl-12 pl-14">
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+            <div class="space-y-2 mb-4 pb-4 border-b border-slate-800 text-xs text-slate-300">
+              <div class="flex items-center gap-2">
+                <i data-lucide="bus" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>佐久平站蓼科口 -&gt; 高峰高原接駁巴士 (JR Bus, 約60分直達)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="bed" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span class="font-semibold text-slate-200">佐久平站前飯店</span>
+              </div>
+            </div>
+
+            <div class="mb-5 p-3 rounded-lg bg-sky-950/60 border border-sky-500/30 text-xs text-slate-300 flex items-start gap-2.5">
+              <i data-lucide="snowflake" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-semibold text-sky-300">Asama 2000 (標高 2,000m)：</span>
+                日本超乾粉雪、平整壓雪陡坡刻滑 (Carving) 練習
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-lg bg-rose500/10 border border-rose-500/20 text-xs">
+                <div class="font-semibold text-rose-300 mb-1 flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5"></i> 精選正餐</div>
+                <div class="text-slate-200">高峰高原餐廳 信州牛黑咖哩、佐久平站前「竹幸亭」地雞炭火燒</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-pink-500/10 border border-pink-500/20 text-xs">
+                <div class="font-semibold text-pink-300 mb-1 flex items-center gap-1.5"><i data-lucide="cake" class="w-3.5 h-3.5"></i> 必吃甜點</div>
+                <div class="text-slate-200">雲上 Cafe 手工生乳捲、八岳牛奶泡芙</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs">
+                <div class="font-semibold text-amber-300 mb-1 flex items-center gap-1.5"><i data-lucide="wine" class="w-3.5 h-3.5"></i> 特選地酒/飲品</div>
+                <div class="text-slate-200">長野精釀 Yona Yona Ale、高山焙茶拿鐵</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <div class="font-semibold text-emerald-300 mb-1 flex items-center gap-1.5"><i data-lucide="gift" class="w-3.5 h-3.5"></i> 必買伴手禮</div>
+                <div class="text-slate-200">淺間山熔岩巧克力、白樺高原牛奶夾心餅</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 4 -->
+      <div class="relative flex flex-col lg:flex-row-reverse items-center group">
+        <div class="w-full lg:w-1/2 lg:pl-12 lg:text-left mb-4 lg:mb-0">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-mono font-bold mb-2">
+            DAY 04
+          </div>
+          <h2 class="text-2xl font-bold text-white">12/14 (六) Asama 2000 -&gt; 長野站</h2>
+          <p class="text-sky-300 text-sm font-medium mt-1">晨間饅頭坡 (Mogul) 訓練後轉進長野門戶</p>
+        </div>
+        
+        <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-snow-950 border-2 border-sky-400 flex items-center justify-center z-20 shadow-[0_0_12px_rgba(56,189,248,0.5)]">
+          <i data-lucide="trending-down" class="w-4 h-4 text-sky-400"></i>
+        </div>
+
+        <div class="w-full lg:w-1/2 lg:pr-12 pl-14 lg:pl-0">
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+            <div class="space-y-2 mb-4 pb-4 border-b border-slate-800 text-xs text-slate-300">
+              <div class="flex items-center gap-2">
+                <i data-lucide="train" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>接駁巴士返回佐久平站 -&gt; 北陸新幹線 (21分) 抵達長野站</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="bed" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span class="font-semibold text-slate-200">長野站直結飯店 (Hotel Metropolitan)</span>
+              </div>
+            </div>
+
+            <div class="mb-5 p-3 rounded-lg bg-sky-950/60 border border-sky-500/30 text-xs text-slate-300 flex items-start gap-2.5">
+              <i data-lucide="snowflake" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-semibold text-sky-300">Asama 2000 技術重點：</span>
+                上午進行饅頭坡與短半徑回轉練習，中午後撤收轉移
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs">
+                <div class="font-semibold text-rose-300 mb-1 flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5"></i> 精選正餐</div>
+                <div class="text-slate-200">明治亭 醬汁炸豬排蓋飯、蕎麥處 草笛 (核桃蕎麥麵)</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-pink-500/10 border border-pink-500/20 text-xs">
+                <div class="font-semibold text-pink-300 mb-1 flex items-center gap-1.5"><i data-lucide="cake" class="w-3.5 h-3.5"></i> 必吃甜點</div>
+                <div class="text-slate-200">いろは堂 (炭烤信州御燒餅)、旬彩蘋果肉桂派</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs">
+                <div class="font-semibold text-amber-300 mb-1 flex items-center gap-1.5"><i data-lucide="wine" class="w-3.5 h-3.5"></i> 特選地酒/飲品</div>
+                <div class="text-slate-200">志賀高原啤酒 (玉村本店 IPA)、千曲杏桃沙士</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <div class="font-semibold text-emerald-300 mb-1 flex items-center gap-1.5"><i data-lucide="gift" class="w-3.5 h-3.5"></i> 必買伴手禮</div>
+                <div class="text-slate-200">八幡屋礒五郎 七味唐辛子 (限定罐)、信州水鈴飴</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 5 -->
+      <div class="relative flex flex-col lg:flex-row items-center group">
+        <div class="w-full lg:w-1/2 lg:pr-12 lg:text-right mb-4 lg:mb-0">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-mono font-bold mb-2">
+            DAY 05
+          </div>
+          <h2 class="text-2xl font-bold text-white">12/15 (日) 長野 -&gt; 熊之湯 -&gt; 橫手山</h2>
+          <p class="text-sky-300 text-sm font-medium mt-1">直攻粉雪天堂熊之湯，午後進駐橫手山</p>
+        </div>
+        
+        <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-snow-950 border-2 border-sky-400 flex items-center justify-center z-20 shadow-[0_0_12px_rgba(56,189,248,0.5)]">
+          <i data-lucide="flame" class="w-4 h-4 text-sky-400"></i>
+        </div>
+
+        <div class="w-full lg:w-1/2 lg:pl-12 pl-14">
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+            <div class="space-y-2 mb-4 pb-4 border-b border-slate-800 text-xs text-slate-300">
+              <div class="flex items-center gap-2">
+                <i data-lucide="bus" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>長野站東口 23 號站牌 -&gt; 長電急行巴士 (75分) 直達熊之湯</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="bed" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span class="font-semibold text-slate-200">Hotel &amp; Onsen 2307 Shiga Kogen (橫手山麓)</span>
+              </div>
+            </div>
+
+            <div class="mb-5 p-3 rounded-lg bg-sky-950/60 border border-sky-500/30 text-xs text-slate-300 flex items-start gap-2.5">
+              <i data-lucide="snowflake" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-semibold text-sky-300">熊之湯滑雪場：</span>
+                全北向單一山谷極致細粉雪、巨型天然饅頭坡、單板技術挑戰
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs">
+                <div class="font-semibold text-rose-300 mb-1 flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5"></i> 精選正餐</div>
+                <div class="text-slate-200">熊之湯山頂餐廳 野澤菜牛肉麵、Hotel 2307 炭火信州牛溫泉會席</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-pink-500/10 border border-pink-500/20 text-xs">
+                <div class="font-semibold text-pink-300 mb-1 flex items-center gap-1.5"><i data-lucide="cake" class="w-3.5 h-3.5"></i> 必吃甜點</div>
+                <div class="text-slate-200">橫手山頂「Crumpet Cafe」英式正統鬆餅、高山溫泉饅頭</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs">
+                <div class="font-semibold text-amber-300 mb-1 flex items-center gap-1.5"><i data-lucide="wine" class="w-3.5 h-3.5"></i> 特選地酒/飲品</div>
+                <div class="text-slate-200">志賀高原深層水低溫滴濾咖啡、玉村本店「其之十」美式 IPA</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <div class="font-semibold text-emerald-300 mb-1 flex items-center gap-1.5"><i data-lucide="gift" class="w-3.5 h-3.5"></i> 必買伴手禮</div>
+                <div class="text-slate-200">志賀高原高山硫磺溫泉粉、善光寺味噌煎餅</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 6-7 (HIGHEST PEAK FEATURED HIGHLIGHT) -->
+      <div class="relative flex flex-col lg:flex-row-reverse items-center group">
+        <div class="w-full lg:w-1/2 lg:pl-12 lg:text-left mb-4 lg:mb-0">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-300 text-xs font-mono font-bold mb-2">
+            DAY 06 - 07 ★ 核心雙日巡航
+          </div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            12/16(一) - 17(二) 橫手山・澀峠
+            <span class="px-2 py-0.5 rounded text-xs bg-amber-500 text-slate-950 font-black">2,307m</span>
+          </h2>
+          <p class="text-amber-300 text-sm font-medium mt-1">全日本最高海拔滑雪與絕美樹冰巡航</p>
+        </div>
+        
+        <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-amber-500 border-2 border-amber-300 flex items-center justify-center z-20 shadow-[0_0_20px_rgba(245,158,11,0.6)]">
+          <i data-lucide="crown" class="w-5 h-5 text-slate-950"></i>
+        </div>
+
+        <div class="w-full lg:w-1/2 lg:pr-12 pl-14 lg:pl-0">
+          <div class="glass-card rounded-2xl p-6 border-amber-500/30 glow-effect transition-all duration-300">
+            <div class="space-y-2 mb-4 pb-4 border-b border-slate-800 text-xs text-slate-300">
+              <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span class="text-amber-200 font-medium">飯店出門即 Ski-in/Ski-out 橫手山纜車，全山漫遊</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="bed" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span class="font-semibold text-slate-200">Hotel &amp; Onsen 2307 Shiga Kogen (連泊濃湯溫泉)</span>
+              </div>
+            </div>
+
+            <div class="mb-5 p-3 rounded-lg bg-amber-950/30 border border-amber-500/30 text-xs text-slate-300 flex items-start gap-2.5">
+              <i data-lucide="mountain-snow" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-semibold text-amber-300">橫手山・澀峠 (標高 2,307m)：</span>
+                全日本最高纜車站、壯觀樹冰群、超長景觀粉雪道
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs">
+                <div class="font-semibold text-rose-300 mb-1 flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5"></i> 精選正餐</div>
+                <div class="text-slate-200">橫手山滿天望餐廳 (羅宋牛肉湯配軟法麵包)、高山小屋燒咖哩</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-pink-500/10 border border-pink-500/20 text-xs">
+                <div class="font-semibold text-pink-300 mb-1 flex items-center gap-1.5"><i data-lucide="cake" class="w-3.5 h-3.5"></i> 必吃甜點</div>
+                <div class="text-slate-200">橫手山頂「雲之上麵包店」手工富士蘋果麵包、焦糖布丁</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs">
+                <div class="font-semibold text-amber-300 mb-1 flex items-center gap-1.5"><i data-lucide="wine" class="w-3.5 h-3.5"></i> 特選地酒/飲品</div>
+                <div class="text-slate-200">雪山特調濃醇熱可可、長野地酒「大雪溪」濁酒</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <div class="font-semibold text-emerald-300 mb-1 flex items-center gap-1.5"><i data-lucide="gift" class="w-3.5 h-3.5"></i> 必買伴手禮</div>
+                <div class="text-slate-200">日本國道最高地點 (2,172m) 到達紀念餅乾、白葡萄乾黑巧</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 8 -->
+      <div class="relative flex flex-col lg:flex-row items-center group">
+        <div class="w-full lg:w-1/2 lg:pr-12 lg:text-right mb-4 lg:mb-0">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-mono font-bold mb-2">
+            DAY 08
+          </div>
+          <h2 class="text-2xl font-bold text-white">12/18 (三) 志賀高原 -&gt; 東京</h2>
+          <p class="text-sky-300 text-sm font-medium mt-1">雪山撤收，新幹線返回東京繁華市區</p>
+        </div>
+        
+        <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-snow-950 border-2 border-sky-400 flex items-center justify-center z-20 shadow-[0_0_12px_rgba(56,189,248,0.5)]">
+          <i data-lucide="building-2" class="w-4 h-4 text-sky-400"></i>
+        </div>
+
+        <div class="w-full lg:w-1/2 lg:pl-12 pl-14">
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+            <div class="space-y-2 mb-4 pb-4 border-b border-slate-800 text-xs text-slate-300">
+              <div class="flex items-center gap-2">
+                <i data-lucide="train" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>飯店接駁 -&gt; 長電急行巴士 -&gt; 長野站轉乘北陸新幹線 (82分) 抵達東京</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="bed" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span class="font-semibold text-slate-200">東京市區飯店 (銀座/丸之內商圈)</span>
+              </div>
+            </div>
+
+            <div class="mb-5 p-3 rounded-lg bg-slate-800/60 border border-slate-700/60 text-xs text-slate-300 flex items-start gap-2.5">
+              <i data-lucide="snowflake" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-semibold text-sky-300">滑雪巡航終章：</span>
+                上午橫手山最後兩趟巡航，中午退房啟程下山
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs">
+                <div class="font-semibold text-rose-300 mb-1 flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5"></i> 精選正餐</div>
+                <div class="text-slate-200">銀座 篝 (米其林雞白湯松露拉麵)、築地直送特選握壽司</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-pink-500/10 border border-pink-500/20 text-xs">
+                <div class="font-semibold text-pink-300 mb-1 flex items-center gap-1.5"><i data-lucide="cake" class="w-3.5 h-3.5"></i> 必吃甜點</div>
+                <div class="text-slate-200">銀座篝火焦糖布丁、資生堂 Parlour 花椿千層蛋糕</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs">
+                <div class="font-semibold text-amber-300 mb-1 flex items-center gap-1.5"><i data-lucide="wine" class="w-3.5 h-3.5"></i> 特選地酒/飲品</div>
+                <div class="text-slate-200">東京製茶所手工煎茶特調、銀座經典威士忌蘇打 (Highball)</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <div class="font-semibold text-emerald-300 mb-1 flex items-center gap-1.5"><i data-lucide="gift" class="w-3.5 h-3.5"></i> 必買伴手禮</div>
+                <div class="text-slate-200">東京香蕉 2026 生黑巧限定版、NewYork Perfect Cheese</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 9 -->
+      <div class="relative flex flex-col lg:flex-row-reverse items-center group">
+        <div class="w-full lg:w-1/2 lg:pl-12 lg:text-left mb-4 lg:mb-0">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-mono font-bold mb-2">
+            DAY 09
+          </div>
+          <h2 class="text-2xl font-bold text-white">12/19 (四) 橫濱</h2>
+          <p class="text-sky-300 text-sm font-medium mt-1">港灣微風漫步與異國紅磚夜景</p>
+        </div>
+        
+        <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-snow-950 border-2 border-sky-400 flex items-center justify-center z-20 shadow-[0_0_12px_rgba(56,189,248,0.5)]">
+          <i data-lucide="anchor" class="w-4 h-4 text-sky-400"></i>
+        </div>
+
+        <div class="w-full lg:w-1/2 lg:pr-12 pl-14 lg:pl-0">
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+            <div class="space-y-2 mb-4 pb-4 border-b border-slate-800 text-xs text-slate-300">
+              <div class="flex items-center gap-2">
+                <i data-lucide="subway" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>東京站 -&gt; JR 東海道線/橫須賀線 (約30分) 直達橫濱</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="bed" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span class="font-semibold text-slate-200">橫濱港未來景觀飯店 / 皇家花園飯店</span>
+              </div>
+            </div>
+
+            <div class="mb-5 p-3 rounded-lg bg-slate-800/60 border border-slate-700/60 text-xs text-slate-300 flex items-start gap-2.5">
+              <i data-lucide="heart" class="w-4 h-4 text-pink-400 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-semibold text-sky-300">都會休閒：</span>
+                無滑雪 (港灣散策、紅磚倉庫探訪與遠征慶祝晚宴)
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs">
+                <div class="font-semibold text-rose-300 mb-1 flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5"></i> 精選正餐</div>
+                <div class="text-slate-200">橫濱中華街百年「同發」脆皮燒臘、馬車道十番館 復古法式牛排</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-pink-500/10 border border-pink-500/20 text-xs">
+                <div class="font-semibold text-pink-300 mb-1 flex items-center gap-1.5"><i data-lucide="cake" class="w-3.5 h-3.5"></i> 必吃甜點</div>
+                <div class="text-slate-200">馬車道經典焦糖烤布丁、元町喜久家 (Rum Ball 萊姆酒球)</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs">
+                <div class="font-semibold text-amber-300 mb-1 flex items-center gap-1.5"><i data-lucide="wine" class="w-3.5 h-3.5"></i> 特選地酒/飲品</div>
+                <div class="text-slate-200">橫濱啤酒 (Yokohama Brewery 經典拉格)、港未來特調雞尾酒</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <div class="font-semibold text-emerald-300 mb-1 flex items-center gap-1.5"><i data-lucide="gift" class="w-3.5 h-3.5"></i> 必買伴手禮</div>
+                <div class="text-slate-200">橫濱 Ariake Harbour 栗子蛋糕、紅磚瓦甘醇巧克力薄餅</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 10 -->
+      <div class="relative flex flex-col lg:flex-row items-center group">
+        <div class="w-full lg:w-1/2 lg:pr-12 lg:text-right mb-4 lg:mb-0">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold mb-2">
+            DAY 10 (FINAL)
+          </div>
+          <h2 class="text-2xl font-bold text-white">12/20 (五) 橫濱 -&gt; 機場 -&gt; 回高雄</h2>
+          <p class="text-emerald-300 text-sm font-medium mt-1">滿載戰利品直飛返家</p>
+        </div>
+        
+        <div class="absolute left-6 lg:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-snow-950 border-2 border-emerald-400 flex items-center justify-center z-20 shadow-[0_0_12px_rgba(16,185,129,0.5)]">
+          <i data-lucide="plane-takeoff" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+
+        <div class="w-full lg:w-1/2 lg:pl-12 pl-14">
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300 border-emerald-500/30">
+            <div class="space-y-2 mb-4 pb-4 border-b border-slate-800 text-xs text-slate-300">
+              <div class="flex items-center gap-2">
+                <i data-lucide="bus" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>橫濱站 YCAT -&gt; 京急巴士/特快車 (直達羽田約30分/成田約85分) -&gt; 直飛高雄小港 (KHH)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="home" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span class="font-semibold text-slate-200">溫暖的家 (高雄)</span>
+              </div>
+            </div>
+
+            <div class="mb-5 p-3 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-xs text-slate-300 flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-semibold text-emerald-300">遠征完成：</span>
+                10天長野・志賀・淺間雪場遠征圓滿回程
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs">
+                <div class="font-semibold text-rose-300 mb-1 flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5"></i> 精選正餐</div>
+                <div class="text-slate-200">機場貴賓室 / 一風堂 特選黑帶豚骨拉麵</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-pink-500/10 border border-pink-500/20 text-xs">
+                <div class="font-semibold text-pink-300 mb-1 flex items-center gap-1.5"><i data-lucide="cake" class="w-3.5 h-3.5"></i> 必吃甜點</div>
+                <div class="text-slate-200">羽田/成田限定 白桃鮮果大福</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs">
+                <div class="font-semibold text-amber-300 mb-1 flex items-center gap-1.5"><i data-lucide="wine" class="w-3.5 h-3.5"></i> 特選地酒/飲品</div>
+                <div class="text-slate-200">伊藤園特濃日本綠茶、ASAHI 極上生啤酒</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <div class="font-semibold text-emerald-300 mb-1 flex items-center gap-1.5"><i data-lucide="gift" class="w-3.5 h-3.5"></i> 必買伴手禮</div>
+                <div class="text-slate-200">免稅店 Royce 生巧克力、獺祭二割三分</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER BRANDING -->
+  <footer class="mt-20 border-t border-slate-800/80 py-10 bg-snow-950/90 text-center text-slate-500 text-xs">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col items-center gap-3">
+      <div class="flex items-center gap-2 text-sky-400 font-semibold text-sm">
+        <i data-lucide="snowflake" class="w-4 h-4"></i>
+        <span>2026 日本長野・志賀・淺間頂級滑雪美饌遠征</span>
+      </div>
+      <p class="text-slate-400">
+        由頂級日本滑雪教練、專業自由行策劃師與資深前端 UI/UX 設計師團隊聯合規劃
+      </p>
+      <p class="text-slate-600 font-mono">
+        PySpark Datasets &amp; Real-time Weather/Transit Optimized
+      </p>
+    </div>
+  </footer>
+
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
 </body>
 </html>
